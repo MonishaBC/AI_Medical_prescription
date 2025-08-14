@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient-Friendly Medical Report</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            margin-top: 30px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+
+        .highlight {
+            background-color: #fffbcc;
+            padding: 10px;
+            border-left: 5px solid #f39c12;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            margin-top: 20px;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            background-color: #f0f0f0;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+
+        input[type="file"] {
+            display: block;
+            margin-top: 15px;
+        }
+
+        button {
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #3498db;
+        }
+
+        img.uploaded-image {
+            max-width: 100%;
+            height: auto;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .patient-report {
+            background-color: #e8f8f5;
+            padding: 20px;
+            border-left: 5px solid #1abc9c;
+            border-radius: 8px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI-Powered Patient-Friendly Medical Report</h1>
+
+        <!-- Upload form -->
+        <form method="POST" enctype="multipart/form-data">
+            <label for="file">Upload Prescription / Lab Report Image:</label>
+            <input type="file" name="file" id="file" accept="image/*" required>
+            <button type="submit">Analyze</button>
+        </form>
+
+        <!-- Display uploaded image -->
+        {% if detected_text %}
+        <div class="section">
+            <h2>Uploaded Image</h2>
+            {% if request.files['file'] %}
+            <img src="{{ url_for('static', filename='uploads/' ~ request.files['file'].filename) }}" class="uploaded-image" alt="Uploaded Image">
+            {% else %}
+            <p>No image available.</p>
+            {% endif %}
+
+            <h2>OCR Extracted Text</h2>
+            <pre>{{ detected_text }}</pre>
+        </div>
+        {% endif %}
+
+        <!-- Highlighted Patient-Friendly Report -->
+        {% if formatted_report %}
+        <div class="section patient-report">
+            <h2>Patient-Friendly Medical Report</h2>
+            <pre>{{ formatted_report }}</pre>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+
+
+
+
