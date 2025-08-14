@@ -30,3 +30,4 @@ The application is built with **Python, Flask, Tesseract OCR**, and optionally u
 | **HTML, CSS** | Frontend for displaying medical reports |
 | **JavaScript** | Optional frontend enhancements |
 
+"# ai_medical_prescription" 
